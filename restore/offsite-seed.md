@@ -1,7 +1,7 @@
 # Restore the off-site seed
 
 **What is protected**: the "LLM-rebuildable seed": the knowledge base (every host's rebuild procedure), configs and credential backups, IaC state, and the latest archive of each stateful service and game save. Not media, telemetry or VM images. restic repository on cloud storage, client-side encrypted; the password lives in a password manager and on paper, never only inside the estate.
-**Last rehearsed**: 2026-08-30 from a host that is not the backup runner (full `seed-core`, 666 MiB in 13 s; sha256 of a restored file matched the source).
+**Last rehearsed**: 2026-11-29 from a host that is not the backup runner, both tags in full: `seed-worlds` 4.4 GiB in 7 min 44 s (download capped at about 80 Mbps so the household line stayed usable), `seed-core` 1.84 GiB and 3,162 files in 2 min 14 s. Every restored file was sha256-identical to its source; the restored IaC state equalled the live state file; the restored sealing-key backup held as many keys as the cluster. All commands ran with `--no-lock`, so the rehearsal wrote nothing to the repository. Before that: 2026-08-30 (`seed-core` only, 666 MiB in 13 s).
 
 ## Before you start
 
