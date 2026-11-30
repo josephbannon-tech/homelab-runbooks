@@ -6,8 +6,9 @@ Backups are rehearsed on a rotation, not when there is time. Each drill is logge
 |---|---|---|---|
 | Proxmox guest restore (rotate LXC / VM) | quarterly | 2027-03-08 | 2026-11-23, VM, 34 s, PASSED (2026-09-08, LXC, 31 s, PASSED) |
 | Off-site seed restore from a non-runner host | quarterly, with the USB refresh | 2027-03 | 2026-11-29, both tags in full, 6.2 GiB, every file checksum-identical to source, PASSED (2026-08-30, PASSED) |
-| Sealing-key recovery-unseal of every committed secret | after every monthly key renewal | first morning after the renewal | 2026-09-09, 7/7 |
+| Sealing-key recovery-unseal of every committed secret | after every monthly key renewal | first morning after the renewal (next about 2026-12-30) | 2026-11-30, 14 of 14 secrets with 8 keys, on the morning the eighth key was minted, PASSED (2026-11-06, PASSED; 2026-09-09, 7/7) |
 | One stateful-service restore (rotate: Open WebUI, Radicale, Syncthing, Immich DB) | quarterly | 2027-03 | 2026-11-29, Syncthing, isolated scratch pod, PASSED (2026-09-30 / 10-01, the other three) |
+| Rebuild one host from its written procedure alone (restored seed, scratch guest, a session with no other context) | yearly, smallest host first | 2027-01 | never run. Every restore above proves the data comes back; none proves the instructions are enough |
 | Documentation accuracy audit | quarterly | 2027-02-23 | 2026-11-23, 17 docs, 193 claims corrected (2026-09-08, about 150) |
 
 ## Log format
