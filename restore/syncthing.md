@@ -32,7 +32,7 @@ A restored Syncthing carries the live node's identity. Two nodes with one device
 4. From the same namespace, with the API key from the restored `config.xml`: `GET /rest/system/status` shows the live device ID; `GET /rest/db/status?folder=vault` shows `state: idle`, `errors: 0` and `localFiles` equal to the file count in the archive; `GET /rest/system/connections` shows no peer connected.
 5. Delete the pod.
 
-Why `unshare` and not a NetworkPolicy: k3s here runs with its network-policy controller disabled, so a policy would be accepted and enforce nothing. Check what your cluster enforces before trusting one.
+Why `unshare` and not a NetworkPolicy: an empty network namespace cannot be misconfigured, and the proof of isolation is one failed `wget`. Correction, 2026-12-03: an earlier version of this page said the cluster's network-policy controller was disabled. It is not. Policies are enforced here (verified with a policy that admits one LAN host and one pod: other hosts and pods time out). The method stands; the reason given for it was wrong.
 
 ## Rollback
 
