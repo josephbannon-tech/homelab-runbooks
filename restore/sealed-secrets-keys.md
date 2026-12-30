@@ -1,7 +1,7 @@
 # Restore or rotate the Sealed Secrets sealing keys
 
 **What is protected**: every sealing key the controller has ever used (it renews monthly and keeps the old ones active; each committed `SealedSecret` decrypts only with the key that was current when it was sealed). **Why it matters**: without the full set, secrets in Git are permanently undecryptable on a cluster rebuild.
-**Source**: a nightly export of all keys from the cluster (`kubectl -n kube-system get secret -l sealedsecrets.bitnami.com/sealed-secrets-key -o yaml`) to the operations host, rsynced to the NAS, in the off-site seed. **Last rehearsed**: 2026-09-09, `kubeseal --recovery-unseal` decrypted 7 of 7 committed files.
+**Source**: a nightly export of all keys from the cluster (`kubectl -n kube-system get secret -l sealedsecrets.bitnami.com/sealed-secrets-key -o yaml`) to the operations host, rsynced to the NAS, in the off-site seed. **Last rehearsed**: 2026-12-30, `kubeseal --recovery-unseal` decrypted 16 of 16 committed files with the 9 keys in the NAS copy (first run 2026-09-09, 7 of 7).
 
 ## Before you start
 
