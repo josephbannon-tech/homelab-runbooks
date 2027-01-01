@@ -27,6 +27,14 @@ A backup is not real until a restore has been rehearsed. Every stateful service 
 | Proxmox guest from a vzdump archive | [restore/proxmox-guest-from-vzdump.md](restore/proxmox-guest-from-vzdump.md) | 2026-11-23 (VM, 34 s); 2026-09-08 (LXC, 31 s) | 1 to 5 min |
 | Off-site seed (restic to cloud storage) | [restore/offsite-seed.md](restore/offsite-seed.md) | 2026-11-29 (both tags in full); 2026-08-30 | 10 min for 6.2 GiB, rate-limited |
 
+## Maintenance
+
+Changes that put the backups themselves at risk get a runbook too, with the rollback written down before the change.
+
+| Task | Runbook | Last run | Downtime |
+|---|---|---|---|
+| TrueNAS update: two-phase install, post-update checks, boot-environment rollback | [maintenance/after-a-truenas-update.md](maintenance/after-a-truenas-update.md) | 2027-01-01 (25.10.7 to 25.10.10) | about 80 s, one reboot |
+
 ## Drills
 
 - [drills/calendar.md](drills/calendar.md): the quarterly rotation and the log format.
@@ -62,5 +70,6 @@ A backup is not real until a restore has been rehearsed. Every stateful service 
 - **Symptom:** a restore rehearsal's scale-down was undone within 30 seconds, twice. **Root cause:** GitOps self-heal, on two layers (the app, and the app-of-apps that owns the app's spec). **Fix:** operator-owned replicas via `ignoreDifferences` on stateful apps; details in [stateful-apps-on-argocd.md](backup-pattern/stateful-apps-on-argocd.md).
 - **Symptom:** a backup job reported success for weeks while the archive could not decrypt three of seven secrets. **Root cause:** the sealing-key export had been taken once, with one key, while the controller rotated monthly. **Fix:** the export re-runs nightly and a recovery-unseal test is part of the drill; see [restore/sealed-secrets-keys.md](restore/sealed-secrets-keys.md).
 - **Symptom:** a restore copied over `kubectl exec` would have left a password vault's volume empty with a truncated archive as the only copy. **Root cause:** the habitual order, wipe then copy in, trusts a transfer path that has returned exit 0 on a short file. **Fix:** stage the archive inside the volume, checksum it there, and only then delete; see [restore/vaultwarden.md](restore/vaultwarden.md).
+- **Symptom:** after a minor TrueNAS update the NAS served files but was unscraped and shipped no logs. **Root cause:** the hand-placed systemd units for the exporter and the log shipper were gone; every update boots a new environment with a fresh `/etc`, and the runbook had said only major upgrades do that. **Fix:** canonical unit files in version control and a redeploy step after every update; see [maintenance/after-a-truenas-update.md](maintenance/after-a-truenas-update.md).
 - **Symptom:** a first backup run produced an archive that the receiver rejected. **Root cause:** the service writes its identity files `0600`, and the shipping container ran with every capability dropped. **Fix:** `DAC_READ_SEARCH` only. The rejection was the receiver's integrity gate working.
 - **Symptom:** a size floor copied from a design doc rejected a real, good archive. **Root cause:** a mostly-empty SQLite file compresses to a fraction of the planned figure. **Fix:** measure the first real archive before choosing a floor; integrity comes from listing the tarball, not from its size.
